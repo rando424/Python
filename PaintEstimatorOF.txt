@@ -1,0 +1,217 @@
+#Orando Francis
+#Assignment:Paint Code Estimator
+#Reflections: 1.Share what you like about this assignment
+#               I like learning how to code this assignment to create estimates
+#           2.Share what you struggled with?
+#               My biggest struggle was trying to make sure the calculations and input validations were working correctly.
+#           3.Explain in your own words what a function is and how to code and use one
+#               A function can be said to be a reusable block of code that performs a specific task, also a function is created using def and called when needed
+#           4.In your own words share 2 reasons why you should code functions.
+#           a. Coding functions prevent the repetition of the same code
+#           b. Coding functions make programs much easier to organiza and understand.
+
+                 
+fFeetPerGallonOF = 112.0
+fLaborHoursPerGallonOF = 8.0
+fLaborChargePerHourOF = 35.00
+
+def getEstimate(sPromptOF):
+
+    while True:
+        try:
+            fValueOF = float(input(sPromptOF))
+
+            if fValueOF <= 0:
+                print("Please enter a number greater than zero.")
+            else:
+                return fValueOF
+
+        except ValueError:
+            print("Invalid entry. Please enter a number.")
+
+
+def getWallArea(fSquareFeetOF):
+
+    return fSquareFeetOF
+
+
+def getGallonsOfPaint(fWallAreaOF, fFeetPerGallonOF):
+
+    fGallonsOF = fWallAreaOF / fFeetPerGallonOF
+
+    return fGallonsOF
+
+
+def getLaborHours(fTotalGallonsOF, fLaborHoursPerGallonOF):
+
+    fTotalLaborHoursOF = (
+        fTotalGallonsOF * fLaborHoursPerGallonOF
+    )
+
+    return fTotalLaborHoursOF
+
+
+def getLaborCost(fTotalLaborHoursOF, fLaborChargePerHourOF):
+
+    fLaborCostOF = (
+        fTotalLaborHoursOF * fLaborChargePerHourOF
+    )
+
+    return fLaborCostOF
+
+
+def getPaintCost(fPaintPriceOF, fTotalGallonsOF):
+
+    fPaintCostOF = fPaintPriceOF * fTotalGallonsOF
+
+    return fPaintCostOF
+
+
+def getSalesTax(sStateOF):
+
+    if sStateOF == "CT":
+        fSalesTaxOF = 0.06
+
+    elif sStateOF == "MA":
+        fSalesTaxOF = 0.0625
+
+    elif sStateOF == "ME":
+        fSalesTaxOF = 0.055
+
+    elif sStateOF == "NH":
+        fSalesTaxOF = 0.0
+
+    elif sStateOF == "RI":
+        fSalesTaxOF = 0.07
+
+    elif sStateOF == "VT":
+        fSalesTaxOF = 0.06
+
+    else:
+        print("Invalid state abbreviation.")
+        return None
+
+    return fSalesTaxOF
+
+
+def showCostEstimate(
+    sLastNameOF,
+    fWallAreaOF,
+    fTotalGallonsOF,
+    fTotalLaborHoursOF,
+    fPaintCostOF,
+    fLaborCostOF,
+    fSalesTaxOF,
+    fSalesTaxAmountOF,
+    fTotalCostOF
+):
+
+    sOutputOF = f"""
+
+Customer Last Name: {sLastNameOF}
+
+Square Feet of Wall:    {fWallAreaOF:.2f}
+Gallons of Paint:       {fTotalGallonsOF:.2f}
+Total Labor Hours:      {fTotalLaborHoursOF:.2f}
+
+Paint Cost:             ${fPaintCostOF:,.2f}
+Labor Cost:             ${fLaborCostOF:,.2f}
+Sales Tax Rate:         {fSalesTaxOF:.2%}
+Sales Tax Amount:       ${fSalesTaxAmountOF:,.2f}
+
+Total Cost:   ${fTotalCostOF:,.2f}
+
+"""
+
+    print(sOutputOF)
+
+    # Append estimate to the output file
+    with open("Francis_PaintJobOutput.txt", "a") as fFileOF:
+        fFileOF.write(sOutputOF)
+
+    print("Estimate saved to Francis_PaintJobOutput.txt")
+
+
+def main():
+
+    
+    sLastNameOF = input("Enter customer's last name: ")
+
+    
+    while True:
+
+        sStateOF = input(
+            "Enter state (CT, MA, ME, NH, RI, VT): "
+        ).upper()
+
+        fSalesTaxOF = getSalesTax(sStateOF)
+
+        if fSalesTaxOF is not None:
+            break
+
+    
+    fSquareFeetOF = getEstimate(
+        "Enter square feet of wall space: "
+    )
+
+    fPaintPriceOF = getEstimate(
+        "Enter price of paint per gallon: $"
+    )
+
+    
+    fWallAreaOF = getWallArea(fSquareFeetOF)
+
+    
+    fTotalGallonsOF = getGallonsOfPaint(
+        fWallAreaOF,
+        fFeetPerGallonOF
+    )
+
+    
+    fTotalLaborHoursOF = getLaborHours(
+        fTotalGallonsOF,
+        fLaborHoursPerGallonOF
+    )
+
+    
+    fLaborCostOF = getLaborCost(
+        fTotalLaborHoursOF,
+        fLaborChargePerHourOF
+    )
+
+    
+    fPaintCostOF = getPaintCost(
+        fPaintPriceOF,
+        fTotalGallonsOF
+    )
+
+   
+    fSalesTaxAmountOF = fPaintCostOF * fSalesTaxOF
+
+    
+    fTotalCostOF = (
+        fPaintCostOF
+        + fLaborCostOF
+        + fSalesTaxAmountOF
+    )
+
+    
+    showCostEstimate(
+        sLastNameOF,
+        fWallAreaOF,
+        fTotalGallonsOF,
+        fTotalLaborHoursOF,
+        fPaintCostOF,
+        fLaborCostOF,
+        fSalesTaxOF,
+        fSalesTaxAmountOF,
+        fTotalCostOF
+    )
+
+
+# --------------------------------------------------
+# RUN PROGRAM
+# --------------------------------------------------
+
+if __name__ == "__main__":
+    main()
